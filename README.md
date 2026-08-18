@@ -1,6 +1,6 @@
 # 🥗 FoodFit
 
-An Android health and fitness app that helps users discover meal plans, track nutrition, set goals, and access curated health resources — all from their phone.
+An Android health and fitness app built by four high school students in about two months, and submitted to the 2023 Congressional App Challenge. Point a camera at your food, browse recipes, set goals, and read curated health guides.
 
 ![Java](https://img.shields.io/badge/Java-Android-ED8B00?logo=java&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-API_24%2B-3DDC84?logo=android&logoColor=white)
@@ -15,14 +15,32 @@ An Android health and fitness app that helps users discover meal plans, track nu
 
 ---
 
+## 👥 Team
+
+Shawn Gazin, Minh Tran, Matthew Dinh, and Benjamin Thai. I was one of two project leads and worked mostly on the frontend — the screen designs, and the recipes, goals, and resources pages. A teammate owned the food recognition work.
+
+---
+
 ## ✨ Features
 
-- **User Authentication** — Secure sign-in and registration via Firebase Authentication
-- **Goal Tracking** — Set personal fitness goals and mark them complete as you progress
-- **Recipes & Nutrition** — Browse food recipes with nutritional facts and calorie information
-- **Health Information** — Access curated general health and fitness guides
-- **Additional Resources** — In-app browser links to external health and fitness websites
-- **Personalized Onboarding** — Profile setup on first launch to tailor the experience
+- **User Authentication** — Sign-in and registration via Firebase Authentication, with the session checked on launch so a signed-in user skips the login screen
+- **Goal Tracking** — Add goals to a list and long-press to complete them (held in memory for the life of the screen; see Limitations)
+- **Recipes** — Six curated recipes that open in your browser on AllRecipes
+- **Health Information** — A benefits screen of general health and fitness guidance
+- **Additional Resources** — Tappable links out to external health and fitness websites
+- **Food Recognition** — Capture a photo and send it to a recognition service (see Limitations)
+
+---
+
+## ⚠️ Limitations
+
+This was a two-month first project and it stops short in places worth naming up front:
+
+- **No nutrition data.** The calorie and macro information the app was conceived around never got built. Recipes link out; they carry no nutritional facts of their own.
+- **Goals do not persist.** They live in an `ArrayList` behind an `ArrayAdapter`, so leaving the screen or rotating the device clears them.
+- **Food recognition is not wired up in this repo.** `APIActivity` posts the captured image to a placeholder endpoint and prints the raw response into a `TextView`. No key is committed, and nothing parses the reply.
+- **The capture uses the camera intent's thumbnail**, not a full-resolution photo — a few hundred pixels being sent to something asked to identify food.
+- **Leftover scaffolding.** `APIActivity` is still locked to landscape and still carries the Android TV banner and "Leanback APIActivity" label from the template it was generated from, and `StartScreenActivity` has no manifest entry.
 
 ---
 
@@ -31,11 +49,10 @@ An Android health and fitness app that helps users discover meal plans, track nu
 | Technology | Purpose |
 |---|---|
 | Java | Primary language |
-| Android SDK (API 24+) | Mobile platform |
+| Android SDK (API 24+, target 33) | Mobile platform |
 | Android Studio | IDE |
 | Firebase Authentication | User sign-in & registration |
-| Glide | Image loading |
-| Unirest Java | HTTP API calls |
+| Unirest Java | HTTP calls from the recognition screen |
 | Gradle | Build system |
 
 ---
@@ -60,10 +77,16 @@ git clone https://github.com/ThaiBenjamin/FoodFit.git
 
 > **Note:** Firebase configuration (`google-services.json`) is included in the repo. If you fork this project, replace it with your own Firebase project config.
 
+> **Note:** The recognition screen needs an endpoint and an API key, neither of which is committed. Supply them at build time — a `buildConfigField` fed from the gitignored `local.properties` is the usual way.
+
 ---
 
 ## 🧠 What I Built and Why
 
-I built FoodFit as my first full Android app to learn the full mobile development lifecycle — from designing multi-screen navigation flows to integrating backend services like Firebase Authentication.
+FoodFit came out of one question: what if your phone could look at your meal and tell you what was in it? I'd started paying attention to what I ate, and when our class was assigned a group software project, that became the thing we chased.
 
-The idea came from wanting a lightweight companion app for people just getting started with fitness who don't need a complex calorie-counting tool, but do want a place to track goals and find recipes. Building it taught me how Android Activities communicate, how to manage UI state across screens, and how Firebase Authentication simplifies user management without maintaining a backend server. The most challenging part was wiring up the API calls for nutrition data and rendering it cleanly in a user-friendly layout.
+It was my first time working on a development team, leading part of a project, using version control, and building an app from the ground up rather than to an assignment spec. Firebase taught me what a managed backend buys you — auth took an afternoon instead of a week. Splitting the work across four people taught me that dividing responsibilities doesn't remove the need to talk to each other.
+
+The honest lesson is the one in the Limitations section. We tried to build everything — recognition, calories, recipes, goals, to-do lists, accounts — and each idea was really a project. We finished the breadth and ran out of the two months before any single feature was done, including the one the app was named for. Given it again, I'd ship food recognition working end to end and nothing else.
+
+A longer write-up: [FoodFit: My First Journey into Mobile Development](https://medium.com/@25bthai52/foodfit-my-first-journey-into-mobile-development-48a80a064615)
