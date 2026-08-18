@@ -138,7 +138,17 @@ public class APIActivity extends FragmentActivity {
     private void makeApiRequest(File file) {
         try {
             String url = "https://api.someDomain.com/v2/image/recognition/type/v1.0";
-            String apiKey = "b33ff2b0675815f3b4b8cb0c1a0f265e3eac45a5";  // Get this value securely, don't hardcode
+
+            // Never commit the key. Supply it at build time instead -- e.g. a
+            // buildConfigField fed from local.properties, which is gitignored.
+            String apiKey = "";
+
+            if (apiKey.isEmpty()) {
+                runOnUiThread(() -> apiResultTextView.setText(
+                        "No API key configured -- see the README."));
+                file.delete();
+                return;
+            }
 
             HttpResponse<String> response = Unirest.post(url)
                     .header("Authorization", apiKey)
